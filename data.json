@@ -607,6 +607,11 @@
       {
        "t": "鍵盤路徑勘查",
        "u": "https://huangisright.github.io/isright-tools/key-path/"
+      },
+      {
+       "t": "麻新充電器（讀取版）",
+       "d": "iPhone 用 Bluefy 開，藍牙讀取 SC-1000+ 電壓與充電進度",
+       "u": "https://huangisright.github.io/isright-tools/mashin-charger/"
       }
      ]
     },
