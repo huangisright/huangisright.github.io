@@ -63,3 +63,10 @@
 - 同一條，搬了家　https://claude.ai/artifact/36KKCNkzyF9kN1wbCfG1DE
 - 算出來之前，先問　https://claude.ai/artifact/RiXPg6rBEhfQCHGagn6SKm
 - 多出來的那個方向　https://claude.ai/artifact/HwKJwUPmkwKavAVdLxVhFA
+
+## 可安裝成 App（PWA）
+
+- `manifest.webmanifest`、`icons/`、`sw.js` 讓入口可以在大屏、手機、電腦上「安裝」，有自己的圖示、全螢幕開啟。
+- `sw.js` 採「網路優先」：有網路時一律拿最新版，順手存一份；斷網時拿存下來的。整個 huangisright.github.io（含 GiftedMath、explore-island）開過的頁面都能離線再開；登入與雲端資料不經過它。
+- 每頁的 manifest／圖示連結由 `build.py` 的 `PWA_HEAD`、`PWA_JS` 產生。新增分類頁時，可把它加進 `sw.js` 的 `CORE`（不加也行，開過一次就會存）。
+- 平常更新內容不用動 `sw.js`。只有改了 `sw.js` 本身的策略時，才把 `CACHE` 的版本號加一。

@@ -89,6 +89,16 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
          '<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">'
          '<link href="{root}fonts/isright-hand.css" rel="stylesheet">')
 
+# 可安裝成 App（PWA）：manifest＋圖示＋service worker（sw.js 在網站根目錄，負責離線）
+PWA_HEAD = ('<link rel="manifest" href="{root}manifest.webmanifest">'
+            '<meta name="theme-color" content="#fdfcf8" media="(prefers-color-scheme: light)">'
+            '<meta name="theme-color" content="#1c1d1f" media="(prefers-color-scheme: dark)">'
+            '<link rel="icon" type="image/png" sizes="192x192" href="{root}icons/icon-192.png">'
+            '<link rel="apple-touch-icon" href="{root}icons/apple-touch-icon.png">'
+            '<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="IsRight">')
+PWA_JS = """
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));"""
+
 COPY_JS = """document.addEventListener("click",e=>{const b=e.target.closest(".copy");if(!b)return;
 const u=new URL(b.dataset.u,location.href).href;navigator.clipboard.writeText(u).then(()=>{b.textContent="複製了";setTimeout(()=>b.textContent="複製連結",1200)}).catch(()=>prompt("複製這個連結：",u));});"""
 
@@ -100,8 +110,9 @@ def page(title, body, root, desc=""):
     return f"""<!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><title>{esc(title)}</title>
+{PWA_HEAD.format(root=root)}
 {FONTS.format(root=root)}<style>{CSS}</style></head>
-<body><div class="wrap">{body}</div><script>{COPY_JS}</script></body></html>
+<body><div class="wrap">{body}</div><script>{COPY_JS}{PWA_JS}</script></body></html>
 """
 
 
