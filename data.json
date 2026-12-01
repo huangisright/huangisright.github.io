@@ -473,6 +473,58 @@
        "stu": 1
       },
       {
+       "t": "回答單",
+       "d": "每節下課前交關鍵問題與工作區照片",
+       "u": "https://huangisright.github.io/GiftedMath/iso/",
+       "stu": 1
+      },
+      {
+       "t": "回答牆（老師）",
+       "d": "看全班回答、打星號投影、誰交了、匯出表格",
+       "u": "https://huangisright.github.io/GiftedMath/iso/board.html"
+      },
+      {
+       "t": "課程手冊",
+       "d": "六個主題、一節課怎麼走、教材與連結總表、四種排法",
+       "u": "https://claude.ai/artifact/9u95eHbuMs6WTuEiAzTRdJ",
+       "type": "Docs"
+      },
+      {
+       "t": "上課簡報 M1 誰比較早到校？",
+       "u": "https://claude.ai/artifact/RkEpVeFzvVJwGwSxZBLpGk",
+       "type": "Slides"
+      },
+      {
+       "t": "上課簡報 M2 錯過一班會怎樣？",
+       "u": "https://claude.ai/artifact/1bqLY6rJZFMcz4yRhLnmeW",
+       "type": "Slides"
+      },
+      {
+       "t": "行前簡報 建功嶼退潮實測",
+       "u": "https://claude.ai/artifact/LUdgtfU4RWtKPgxMvBLT6i",
+       "type": "Slides"
+      },
+      {
+       "t": "上課簡報 M3 怎麼走最快？",
+       "u": "https://claude.ai/artifact/Jd37jLZBetdh17msgZea61",
+       "type": "Slides"
+      },
+      {
+       "t": "上課簡報 M4 誰先到？",
+       "u": "https://claude.ai/artifact/HdKve5S2jFbr9FQqCktvvf",
+       "type": "Slides"
+      },
+      {
+       "t": "上課簡報 M5 烈嶼有多遠？",
+       "u": "https://claude.ai/artifact/W1LvhHvbY8CegMwWziGJsW",
+       "type": "Slides"
+      },
+      {
+       "t": "上課簡報 M6 金門離哪裡比較近？",
+       "u": "https://claude.ai/artifact/QbqfLZP4Ru9MdAAm7PHS9g",
+       "type": "Slides"
+      },
+      {
        "t": "走 10 分鐘，到得了哪裡？",
        "u": "https://huangisright.github.io/GiftedMath/units/tp-kinmen-1-school.html",
        "stu": 1
