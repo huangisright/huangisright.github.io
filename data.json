@@ -667,8 +667,8 @@
        "u": "https://huangisright.github.io/isright-tools/key-path/"
       },
       {
-       "t": "麻新充電器（讀取版）",
-       "d": "iPhone 用 Bluefy 開，藍牙讀取 SC-1000+ 電壓與充電進度",
+       "t": "麻新 BC-1000 充電控制",
+       "d": "iPhone 用 Bluefy 開，12V 充電啟停、車庫預選與免插電電壓對照",
        "u": "https://huangisright.github.io/isright-tools/mashin-charger/"
       }
      ]
