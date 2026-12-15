@@ -603,6 +603,30 @@
      ]
     },
     {
+     "id": "affect",
+     "name": "情意課程",
+     "dz": "talk",
+     "note": "量得出來的，只是一半。",
+     "items": [
+      {
+       "t": "誰來晚餐：同學進矽谷，我選擇住溪谷（投影頁）",
+       "d": "點片段播放、播完自動暫停；右邊 QR Code 給學生掃",
+       "u": "https://huangisright.github.io/GiftedMath/affect/dinner.html"
+      },
+      {
+       "t": "誰來晚餐：線上學習單",
+       "d": "學生用學校 Google 帳號登入作答，只有老師看得到",
+       "u": "https://huangisright.github.io/GiftedMath/affect/dinner.html?s",
+       "stu": 1
+      },
+      {
+       "t": "回答牆（老師）",
+       "d": "在「哪一節」選「情意｜誰來晚餐」",
+       "u": "https://huangisright.github.io/GiftedMath/iso/board.html"
+      }
+     ]
+    },
+    {
      "id": "misc",
      "name": "其他課堂頁面",
      "dz": "wind",

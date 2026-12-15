@@ -6,7 +6,7 @@
 const CACHE = "isright-v1";
 const CORE = ["/", "/index.html", "/manifest.webmanifest", "/icons/icon-192.png",
   "/fonts/isright-hand.css",
-  "/c/math.html", "/c/math-units.html", "/c/geo.html", "/c/alg.html", "/c/contest.html", "/c/kinmen.html", "/c/escape.html", "/c/misc.html",
+  "/c/math.html", "/c/math-units.html", "/c/geo.html", "/c/alg.html", "/c/contest.html", "/c/kinmen.html", "/c/escape.html", "/c/affect.html", "/c/misc.html",
   "/c/tools.html", "/c/admin.html", "/c/life.html", "/c/music.html", "/c/repos.html", "/c/draft.html"];
 const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
 const MAX_ENTRIES = 400;
