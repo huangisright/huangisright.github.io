@@ -604,10 +604,16 @@
     },
     {
      "id": "affect",
-     "name": "情意課程",
+     "name": "優心手札",
      "dz": "talk",
-     "note": "量得出來的，只是一半。",
+     "note": "一份學習單一頁，一學期一冊，畢業時是一整本自己。",
      "items": [
+      {
+       "t": "優心手札（學生入口）",
+       "d": "情意學習單都在這裡寫；一學期一冊，可以整本看、列印帶走",
+       "u": "https://huangisright.github.io/GiftedMath/affect/",
+       "stu": 1
+      },
       {
        "t": "誰來晚餐：同學進矽谷，我選擇住溪谷（投影頁）",
        "d": "點片段播放、播完自動暫停；右邊 QR Code 給學生掃",
@@ -615,13 +621,13 @@
       },
       {
        "t": "誰來晚餐：線上學習單",
-       "d": "學生用學校 Google 帳號登入作答，只有老師看得到",
+       "d": "七上第一頁；只有老師看得到",
        "u": "https://huangisright.github.io/GiftedMath/affect/dinner.html?s",
        "stu": 1
       },
       {
        "t": "回答牆（老師）",
-       "d": "在「哪一節」選「情意｜誰來晚餐」",
+       "d": "在「哪一節」選「優心手札｜誰來晚餐」",
        "u": "https://huangisright.github.io/GiftedMath/iso/board.html"
       }
      ]
