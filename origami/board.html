@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>課堂紀錄牆（老師）｜方塊摺學</title>
+<link rel="icon" type="image/png" href="../icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<link href="../fonts/isright-hand.css" rel="stylesheet">
+<link href="o.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<style>
+.wrap{max-width:1200px}
+.top{display:grid;grid-template-columns:240px 1fr;gap:20px;align-items:center;margin-top:12px}
+@media (max-width:760px){.top{grid-template-columns:1fr}}
+#qr{background:#fff;padding:10px;border-radius:12px;border:2.5px solid var(--ink);width:240px}
+#qr svg,#qr img{width:100%;height:auto;display:block}
+#bigcode{font-family:var(--title);font-size:64px;letter-spacing:8px;line-height:1}
+.url{font-size:16px;word-break:break-all}
+.bars{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.bar{display:grid;grid-template-columns:110px 1fr 60px;gap:10px;align-items:center;font-size:20px}
+.bar .b{height:30px;background:var(--orange);border:2px solid var(--ink);border-radius:6px;min-width:4px;transition:width .5s}
+.bar .num{font-family:var(--title);font-size:28px}
+.bar .nt{grid-column:2/4;font-size:15px;color:var(--pencil);margin-top:-6px}
+.rec{color:var(--marker);font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:10px}
+.cardx{border:2.2px solid var(--ink);border-radius:var(--wob);padding:10px 14px;cursor:pointer}
+.cardx:nth-child(even){border-radius:var(--wob2)}
+.cardx h4{margin:0;font-family:var(--title);font-size:22px}
+.cardx .o{color:var(--pencil);font-size:15px}
+.cardx p{margin:6px 0 0}
+.cardx.big{grid-column:1/-1;font-size:28px}.cardx.big h4{font-size:36px}
+.hide{display:none}
+#vt td.x{font-family:var(--title);font-size:22px}
+#vt td.wrong{color:var(--marker)}
+body.proj{font-size:22px}body.proj .teacher{display:none}
+.rooms div{padding:6px 0;border-bottom:1.5px dashed var(--faint)}
+.demo{background:var(--hl);padding:4px 10px;border-radius:8px;font-size:15px;display:inline-block}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="crumb teacher"><a href="./">← 方塊摺學</a></div>
+<h1>課堂紀錄牆</h1>
+<div id="demo"></div>
+
+<!-- 登入／開場次 -->
+<div id="s-login" class="box" style="margin-top:14px;display:none">
+  <p style="margin-top:0">用老師的 Google 帳號登入，才能開場次。學生那邊不用登入。</p>
+  <button class="btn big" id="login">用 Google 登入</button>
+  <p id="lmsg" class="bad"></p>
+</div>
+
+<div id="s-home" style="display:none">
+  <p class="muted small">已登入：<span id="me"></span>　<a href="#" id="logout">登出</a></p>
+  <div class="box">
+    <h2 style="margin-top:0">開一個新場次</h2>
+    <label>名稱　<input id="rtitle" style="width:min(380px,100%)"></label>
+    <p style="margin:10px 0 4px">組別（一行一組，最多 12 組；只寫組名，不寫學生名字）</p>
+    <textarea id="rgroups" rows="6" style="width:min(380px,100%)"></textarea>
+    <div style="margin-top:10px"><button class="btn big" id="create">開場次</button> <span id="cmsg" class="bad"></span></div>
+  </div>
+  <h2>之前的場次</h2>
+  <div class="rooms" id="rooms"><span class="muted">讀取中…</span></div>
+</div>
+
+<!-- 場次 -->
+<div id="s-room" style="display:none">
+  <div class="top">
+    <div id="qr"></div>
+    <div>
+      <div class="muted">掃 QR，或打開下面網址、輸入場次碼</div>
+      <div id="bigcode"></div>
+      <div class="url" id="url"></div>
+      <p id="rtitle2" class="muted" style="margin:6px 0"></p>
+      <div class="row teacher">
+        <button class="btn" id="open"></button>
+        <button class="btn" id="proj">投影模式</button>
+        <button class="btn" id="csv">匯出表格</button>
+        <button class="btn" id="back">回場次列表</button>
+      </div>
+      <p class="small muted teacher" id="stat"></p>
+    </div>
+  </div>
+
+  <div class="row" id="tabs" style="margin-top:20px">
+    <button class="btn on" data-t="tower">疊塔</button>
+    <button class="btn" data-t="vef">點線面</button>
+    <button class="btn" data-t="card">機關卡</button>
+  </div>
+
+  <section data-p="tower">
+    <h2>哥倫布方塊塔</h2> <span class="rec">（最高紀錄：10 個）</span>
+    <div class="bars" id="bars"></div>
+  </section>
+
+  <section data-p="vef" class="hide">
+    <h2>大家數到的點、線、面</h2>
+    <div class="row teacher" style="margin:4px 0 10px"><button class="btn" id="reveal">揭曉：點 − 線 ＋ 面</button></div>
+    <table class="t" id="vt"></table>
+    <p id="vmsg" style="font-family:var(--title);font-size:26px"></p>
+  </section>
+
+  <section data-p="card" class="hide">
+    <h2>機關卡</h2> <span class="muted small">點一張可以放大</span>
+    <div class="cards" id="cards"></div>
+  </section>
+</div>
+<footer class="teacher">方塊摺學・黃士祐 老師（IsRight）</footer>
+</div>
+
+<script type="module">
+import { api, DEMO, MODELS, newCode, cleanCode, esc } from './live-api.js';
+const $ = s => document.querySelector(s);
+const show = id => ['s-login', 's-home', 's-room'].forEach(x => $('#' + x).style.display = x === id ? '' : 'none');
+if (DEMO) $('#demo').innerHTML = '<span class="demo">範例模式：資料只存在這台電腦，學生頁請在同一台電腦另開分頁（網址也要加 ?demo）</span>';
+const base = location.href.replace(/board\.html.*$/, 'live.html');
+let CODE = '', ROOM = null, SUBS = [], offR = null, offS = null, reveal = false, bigCard = '';
+
+/* ---------- 登入 ---------- */
+async function boot() {
+  const u = await api.whoami();
+  const hash = cleanCode(location.hash.slice(1));
+  if (!u) { show('s-login'); return; }
+  $('#me').textContent = u.email;
+  if (hash) openRoom(hash); else home();
+}
+$('#login').onclick = async () => { $('#lmsg').textContent = ''; try { await api.signIn(); boot(); } catch (e) { $('#lmsg').textContent = e.message; } };
+$('#logout').onclick = async e => { e.preventDefault(); await api.signOut(); show('s-login'); };
+
+/* ---------- 場次列表 ---------- */
+async function home() {
+  offR && offR(); offS && offS(); CODE = ''; history.replaceState(null, '', location.pathname + location.search);
+  show('s-home');
+  const d = new Date(); $('#rtitle').value = `方塊摺學 ${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`;
+  if (!$('#rgroups').value) $('#rgroups').value = Array.from({ length: 6 }, (_, i) => `第 ${i + 1} 組`).join('\n');
+  try {
+    const rs = await api.listRooms();
+    $('#rooms').innerHTML = rs.length ? rs.map(r => `<div><a href="#${r.id}" data-r="${r.id}">${esc(r.title)}</a>　<span class="muted small">${r.id}・${r.groups.length} 組・${r.open ? '收件中' : '已截止'}</span></div>`).join('') : '<span class="muted">還沒有場次。</span>';
+    document.querySelectorAll('[data-r]').forEach(a => a.onclick = e => { e.preventDefault(); openRoom(a.dataset.r); });
+  } catch (e) { $('#rooms').innerHTML = `<span class="bad">${esc(e.message)}</span>`; }
+}
+$('#create').onclick = async () => {
+  const groups = $('#rgroups').value.split('\n').map(s => s.trim().slice(0, 12)).filter(Boolean);
+  const title = $('#rtitle').value.trim().slice(0, 40) || '方塊摺學';
+  if (!groups.length) { $('#cmsg').textContent = '至少要有一組'; return; }
+  if (groups.length > 12) { $('#cmsg').textContent = '最多 12 組'; return; }
+  if (new Set(groups).size !== groups.length) { $('#cmsg').textContent = '組名不能重複'; return; }
+  const code = newCode(); $('#cmsg').textContent = '';
+  try { await api.createRoom(code, { title, groups, open: true }); openRoom(code); }
+  catch (e) { $('#cmsg').textContent = e.message; }
+};
+
+/* ---------- 場次畫面 ---------- */
+function openRoom(code) {
+  CODE = code; history.replaceState(null, '', '#' + code); show('s-room');
+  const link = base + '?r=' + code + (DEMO ? '&demo' : '');
+  $('#bigcode').textContent = code; $('#url').textContent = base.replace(/^https?:\/\//, '');
+  const qr = qrcode(0, 'M'); qr.addData(link); qr.make(); $('#qr').innerHTML = qr.createSvgTag({ scalable: true, margin: 0 });
+  offR && offR(); offS && offS();
+  offR = api.watchRoom(code, r => { ROOM = r; if (!r) { $('#rtitle2').textContent = '找不到這個場次'; return; } $('#rtitle2').textContent = r.title; $('#open').textContent = r.open ? '收件中（按一下截止）' : '已截止（按一下重新開放）'; render(); });
+  offS = api.watchSubs(code, s => { SUBS = s; render(); }, e => $('#stat').textContent = e);
+}
+$('#open').onclick = () => ROOM && api.updateRoom(CODE, { open: !ROOM.open }).catch(e => alert(e.message));
+$('#back').onclick = () => home();
+$('#proj').onclick = e => { document.body.classList.toggle('proj'); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.body.classList.remove('proj'); });
+document.querySelectorAll('#tabs .btn').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#tabs .btn').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('[data-p]').forEach(p => p.classList.toggle('hide', p.dataset.p !== b.dataset.t));
+});
+$('#reveal').onclick = () => { reveal = !reveal; $('#reveal').classList.toggle('on', reveal); render(); };
+
+function render() {
+  if (!ROOM) return;
+  const gs = ROOM.groups;
+  const by = k => SUBS.filter(s => s.kind === k);
+  $('#stat').textContent = `已收到：疊塔 ${by('tower').length} 組、點線面 ${by('vef').length} 筆、機關卡 ${by('card').length} 張`;
+
+  // 疊塔：依高度排
+  const tw = gs.map((g, i) => ({ g, s: SUBS.find(x => x.id === 'tower_' + i) }));
+  const max = Math.max(10, ...tw.map(x => x.s ? x.s.n : 0));
+  tw.sort((a, b) => (b.s ? b.s.n : -1) - (a.s ? a.s.n : -1));
+  $('#bars').innerHTML = tw.map(({ g, s }) => `<div class="bar"><span>${esc(g)}</span><div class="b" style="width:${s ? Math.max(1, s.n / max * 100) : 0}%"></div><span class="num">${s ? s.n : '—'}</span>${s && s.note ? `<span class="nt">${esc(s.note)}</span>` : ''}</div>`).join('');
+
+  // 點線面：每組 × 每個立體
+  const vs = by('vef');
+  const names = [...new Set([...MODELS.filter(m => m.id !== 'other').map(m => m.name).filter(n => vs.some(s => s.m === n)), ...vs.map(s => s.m)])];
+  if (!vs.length) { $('#vt').innerHTML = '<tr><td class="muted">還沒有人送。</td></tr>'; $('#vmsg').textContent = ''; }
+  else {
+    let h = `<thead><tr><th>組別</th><th>立體</th><th>點</th><th>線</th><th>面</th>${reveal ? '<th>點−線＋面</th>' : ''}</tr></thead><tbody>`;
+    const rows = vs.slice().sort((a, b) => names.indexOf(a.m) - names.indexOf(b.m) || gs.indexOf(a.g) - gs.indexOf(b.g));
+    const xs = [];
+    for (const s of rows) { const x = s.v - s.e + s.f; xs.push(x); h += `<tr><td>${esc(s.g)}</td><td>${esc(s.m)}</td><td>${s.v}</td><td>${s.e}</td><td>${s.f}</td>${reveal ? `<td class="x ${x === 2 ? '' : 'wrong'}">${x}</td>` : ''}</tr>`; }
+    $('#vt').innerHTML = h + '</tbody>';
+    const two = xs.filter(x => x === 2).length;
+    $('#vmsg').textContent = !reveal ? '' : two === xs.length ? `${xs.length} 筆全部都是 2。為什麼？` : `${two} 筆是 2，${xs.length - two} 筆不是……是立體不一樣，還是數錯了？`;
+  }
+
+  // 機關卡
+  const cs = by('card').sort((a, b) => gs.indexOf(a.g) - gs.indexOf(b.g) || a.id.localeCompare(b.id));
+  $('#cards').innerHTML = cs.length ? cs.map(c => `<div class="cardx ${bigCard === c.id ? 'big' : ''}" data-c="${c.id}"><h4>${esc(c.g)}</h4>${c.m ? `<div class="o">用：${esc(c.m)}</div>` : ''}<p>${esc(c.idea)}</p>${c.how ? `<p class="o">怎麼過關：${esc(c.how)}</p>` : ''}</div>`).join('') : '<span class="muted">還沒有機關卡。</span>';
+  document.querySelectorAll('[data-c]').forEach(d => d.onclick = () => { bigCard = bigCard === d.dataset.c ? '' : d.dataset.c; render(); });
+}
+
+$('#csv').onclick = () => {
+  const q = s => '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"';
+  const lines = [['種類', '組別', '立體或作品', '疊塔個數', '點', '線', '面', '說明', '過關方式'].map(q).join(',')];
+  const kn = { tower: '疊塔', vef: '點線面', card: '機關卡' };
+  for (const s of SUBS) lines.push([kn[s.kind], s.g, s.m, s.n, s.v, s.e, s.f, s.kind === 'card' ? s.idea : s.note, s.how].map(q).join(','));
+  const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `方塊摺學_${CODE}.csv`; a.click();
+};
+boot();
+</script>
+</body>
+</html>

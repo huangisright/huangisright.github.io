@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>轉向推理台｜方塊摺學</title>
+<link rel="icon" type="image/png" href="../icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<link href="../fonts/isright-hand.css" rel="stylesheet">
+<link href="o.css" rel="stylesheet">
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;margin-top:14px}
+@media (max-width:820px){.stage{grid-template-columns:1fr}}
+#board{border:2.5px solid var(--ink);border-radius:var(--wob);display:flex;align-items:center;justify-content:center;min-height:440px;padding:10px;user-select:none;-webkit-user-select:none}
+#board svg{width:100%;max-height:70vh;touch-action:manipulation}
+.side{display:flex;flex-direction:column;gap:12px}
+.lab{font-size:15px;color:var(--pencil)}
+.cnt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.cnt div{border:2px solid var(--ink);border-radius:12px;padding:4px 0}
+.cnt b{display:block;font-family:var(--title);font-size:28px;line-height:1.1}
+.cnt span{font-size:13px;color:var(--pencil)}
+#say{font-size:17px;min-height:3.2em}
+/* 圖上的東西 */
+.cell{cursor:pointer}
+.cell rect,.cell circle.body{stroke:var(--ink);stroke-width:2.5}
+.link{stroke-linecap:round;cursor:pointer}
+.link.off{stroke:var(--faint);stroke-width:7;stroke-dasharray:2 9}
+.link.on{stroke:#e03131;stroke-width:9}
+.link.jam{stroke:#e03131;animation:jam .35s 6 alternate}
+@keyframes jam{to{stroke:#ffd43b;stroke-width:15}}
+.hitl{stroke:transparent;stroke-width:26;cursor:pointer}
+.arrow{fill:none;stroke-width:5;stroke-linecap:round}
+.cw{stroke:#5c940d}.ccw{stroke:#1971c2}
+.head{stroke-width:2;stroke-linejoin:round}.head.cw{fill:#5c940d}.head.ccw{fill:#1971c2}
+@media (prefers-color-scheme:dark){.cw{stroke:#a9e34b}.ccw{stroke:#74c0fc}.head.cw{fill:#a9e34b}.head.ccw{fill:#74c0fc}}
+.shake{animation:shake .08s 6 alternate}
+@keyframes shake{from{transform:translateX(-4px)}to{transform:translateX(4px)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="crumb"><a href="./">← 方塊摺學</a></div>
+<h1>轉向推理台</h1>
+<p class="sub">GHOSTkube 的方塊用接點連在一起，一個轉、旁邊的就跟著轉。先接好接點，再點一個方塊讓它轉，看看大家往哪邊轉。</p>
+
+<div class="row" style="margin-top:14px" id="kinds">
+  <button class="btn on" data-k="sq">方塊（像 GHOSTkube）</button>
+  <button class="btn" data-k="gear">換成齒輪</button>
+</div>
+
+<div class="stage">
+  <div id="board"></div>
+  <div class="side">
+    <div>
+      <div class="lab">點圖上要做什麼</div>
+      <div class="row" id="tools" style="margin-top:4px">
+        <button class="btn on" data-t="turn">轉一格</button>
+        <button class="btn" data-t="link">接／拆接點</button>
+        <button class="btn" data-t="cell">放／拿方塊</button>
+      </div>
+    </div>
+    <div>
+      <div class="lab">換一個開始的樣子</div>
+      <div class="row" id="presets" style="margin-top:4px"></div>
+    </div>
+    <div class="row">
+      <button class="btn" id="paint">塗成兩種顏色</button>
+      <button class="btn" id="reset">箭頭擦掉</button>
+    </div>
+    <div class="cnt">
+      <div><span id="nlab">方塊</span><b id="nV">0</b></div>
+      <div><span>接點</span><b id="nE">0</b></div>
+      <div><span>圍成的小圈</span><b id="nL">0</b></div>
+    </div>
+    <div id="say" class="muted"></div>
+  </div>
+</div>
+
+<h2>想一想</h2>
+<ol class="small" style="line-height:1.9">
+  <li>投影片上的 3×3，為什麼箭頭一定是一個順、一個逆，排成像棋盤一樣？</li>
+  <li>換成齒輪，三個排成三角形還轉得動嗎？四個排成一圈呢？</li>
+  <li>方塊不管怎麼接，會不會像齒輪那樣卡住？為什麼？（提示：按「塗成兩種顏色」）</li>
+  <li>「圍成的小圈」＝ 接點 − 方塊 ＋ 1（全部連在一起時）。這跟立體觀察台的「點 − 線 ＋ 面」有沒有像？</li>
+</ol>
+
+<footer>方塊摺學・黃士祐 老師（IsRight）</footer>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const NS = 'http://www.w3.org/2000/svg';
+const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+
+/* 盤面：方塊用正方形格子（上下左右相鄰），齒輪用三角形格子（六個方向相鄰） */
+const G = { kind: 'sq', tool: 'turn', cells: new Set(), links: new Set(), dir: new Map(), jam: new Set(), paint: false, rows: 5, cols: 5 };
+const key = (r, c) => r + ',' + c;
+const lk = (a, b) => a < b ? a + '|' + b : b + '|' + a;
+function nbrs(r, c) {
+  if (G.kind === 'sq') return [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]];
+  // 三角形格子：奇數列往右錯開半格
+  const o = r % 2 ? 0 : -1;
+  return [[r, c - 1], [r, c + 1], [r - 1, c + o], [r - 1, c + o + 1], [r + 1, c + o], [r + 1, c + o + 1]];
+}
+const inside = (r, c) => r >= 0 && c >= 0 && r < G.rows && c < G.cols;
+function pos(r, c) {
+  const s = 100;
+  if (G.kind === 'sq') return [60 + c * s, 60 + r * s];
+  return [60 + c * s + (r % 2 ? s / 2 : 0), 60 + r * s * 0.866];
+}
+
+const PRESETS = {
+  sq: [
+    ['投影片的 3×3', () => grid(3, 3, true)],
+    ['一條長鏈', () => { clear(); for (let c = 0; c < 5; c++) G.cells.add(key(2, c)); for (let c = 0; c < 4; c++) G.links.add(lk(key(2, c), key(2, c + 1))); }],
+    ['4×4 全接', () => grid(4, 4, true)],
+    ['空白', () => clear()],
+  ],
+  gear: [
+    ['三個排成三角形', () => { clear(); add(['1,1', '1,2', '2,2'], true); }],
+    ['四個排成菱形', () => { clear(); add(['1,1', '1,2', '2,1', '2,2'], false); G.links.add(lk('1,1', '1,2')); G.links.add(lk('1,2', '2,2')); G.links.add(lk('2,2', '2,1')); G.links.add(lk('2,1', '1,1')); }],
+    ['六個圍一圈', () => { clear(); const a = ['1,0', '1,1', '2,2', '3,1', '3,0', '2,0']; add(a, false); ring(a); }],
+    ['一整片', () => { clear(); const a = []; for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) a.push(key(r, c)); add(a, true); }],
+    ['空白', () => clear()],
+  ],
+};
+function clear() { G.cells.clear(); G.links.clear(); G.dir.clear(); G.jam.clear(); }
+function grid(R, C, all) {
+  clear(); const r0 = Math.floor((G.rows - R) / 2), c0 = Math.floor((G.cols - C) / 2), a = [];
+  for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) a.push(key(r0 + r, c0 + c));
+  add(a, all);
+}
+function add(list, linkAll) {
+  list.forEach(k => G.cells.add(k));
+  if (linkAll) for (const k of list) { const [r, c] = k.split(',').map(Number); for (const [a, b] of nbrs(r, c)) if (G.cells.has(key(a, b))) G.links.add(lk(k, key(a, b))); }
+}
+function ring(list) { for (let i = 0; i < list.length; i++) G.links.add(lk(list[i], list[(i + 1) % list.length])); }
+
+/* 傳下去：相連的兩個一定往相反方向轉 */
+function spread(start) {
+  G.dir.clear(); G.jam.clear();
+  G.dir.set(start, 1); const q = [start];
+  while (q.length) {
+    const k = q.shift(), d = G.dir.get(k); const [r, c] = k.split(',').map(Number);
+    for (const [a, b] of nbrs(r, c)) {
+      const n = key(a, b); if (!G.cells.has(n) || !G.links.has(lk(k, n))) continue;
+      if (!G.dir.has(n)) { G.dir.set(n, -d); q.push(n); }
+      else if (G.dir.get(n) === d) G.jam.add(lk(k, n));
+    }
+  }
+}
+function stats() {
+  const V = G.cells.size, E = [...G.links].length;
+  // 幾塊連在一起
+  const seen = new Set(); let comp = 0;
+  for (const s of G.cells) {
+    if (seen.has(s)) continue; comp++; const st = [s]; seen.add(s);
+    while (st.length) { const k = st.pop(); const [r, c] = k.split(',').map(Number);
+      for (const [a, b] of nbrs(r, c)) { const n = key(a, b); if (G.cells.has(n) && G.links.has(lk(k, n)) && !seen.has(n)) { seen.add(n); st.push(n); } } }
+  }
+  return { V, E, L: E - V + comp, comp };
+}
+/* 塗兩種顏色：相連的要不同色，塗得出來嗎？ */
+function twoColor() {
+  const col = new Map(); let ok = true;
+  for (const s of G.cells) {
+    if (col.has(s)) continue; col.set(s, 0); const q = [s];
+    while (q.length) { const k = q.shift(); const [r, c] = k.split(',').map(Number);
+      for (const [a, b] of nbrs(r, c)) { const n = key(a, b); if (!G.cells.has(n) || !G.links.has(lk(k, n))) continue;
+        if (!col.has(n)) { col.set(n, 1 - col.get(k)); q.push(n); } else if (col.get(n) === col.get(k)) ok = false; } }
+  }
+  return { col, ok };
+}
+
+/* ---------- 畫圖 ---------- */
+let svg, gRot = new Map();
+function draw(animate = false) {
+  const b = $('#board'); b.innerHTML = '';
+  const [w, h] = pos(G.rows - 1, G.cols - 1);
+  svg = el('svg', { viewBox: `0 0 ${w + 110} ${h + 60}` }, b);
+  const tc = G.paint ? twoColor() : null;
+  const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+  const fills = dark ? ['#4a4320', '#24365f'] : ['#ffe8a3', '#c5d4ff'], base = dark ? '#2c2d30' : '#fbd38d';
+
+  // 可以接的位置（只在兩個都有方塊時出現）
+  const drawn = new Set();
+  for (const k of G.cells) {
+    const [r, c] = k.split(',').map(Number);
+    for (const [a, bb] of nbrs(r, c)) {
+      const n = key(a, bb); if (!G.cells.has(n)) continue; const L = lk(k, n); if (drawn.has(L)) continue; drawn.add(L);
+      const [x1, y1] = pos(r, c), [x2, y2] = pos(a, bb);
+      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = (x2 - x1) * .14, dy = (y2 - y1) * .14;
+      const on = G.links.has(L);
+      const g = el('g', {}, svg);
+      el('line', { x1: mx - dy * 1.2, y1: my + dx * 1.2, x2: mx + dy * 1.2, y2: my - dx * 1.2,
+        class: 'link ' + (on ? 'on' : 'off') + (G.jam.has(L) ? ' jam' : '') }, g);
+      const hit = el('line', { x1: mx - dx, y1: my - dy, x2: mx + dx, y2: my + dy, class: 'hitl' }, g);
+      hit.addEventListener('click', () => { if (G.tool !== 'link') { say('要接或拆接點，先按右邊的「接／拆接點」。'); return; } on ? G.links.delete(L) : G.links.add(L); G.dir.clear(); G.jam.clear(); draw(); });
+    }
+  }
+  // 方塊或齒輪
+  for (let r = 0; r < G.rows; r++) for (let c = 0; c < G.cols; c++) {
+    const k = key(r, c), [x, y] = pos(r, c), has = G.cells.has(k);
+    if (!has && G.tool !== 'cell') continue;
+    const g = el('g', { class: 'cell', transform: `translate(${x} ${y})` }, svg);
+    const inner = el('g', {}, g);
+    const fill = !has ? 'transparent' : tc ? fills[tc.col.get(k)] : base;
+    if (G.kind === 'sq') el('rect', { x: -40, y: -40, width: 80, height: 80, rx: 6, fill, class: 'body', 'stroke-dasharray': has ? '' : '6 6', opacity: has ? 1 : .5 }, inner);
+    else {
+      if (has) for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; el('rect', { x: -6, y: -53, width: 12, height: 13, rx: 2, fill, stroke: 'currentColor', 'stroke-width': 2, transform: `rotate(${i * 30})` }, inner); }
+      el('circle', { r: 43, fill, class: 'body', 'stroke-dasharray': has ? '' : '6 6', opacity: has ? 1 : .5 }, inner);
+    }
+    if (has && G.dir.has(k)) {
+      const d = G.dir.get(k);
+      // 圓弧箭頭：從角度 a0 沿轉的方向畫 290°，尾端畫三角形箭頭
+      const R = 22, a0 = -100 * Math.PI / 180, span = 290 * Math.PI / 180 * d, a1 = a0 + span;
+      const P = a => [R * Math.cos(a), R * Math.sin(a)];
+      const [sx, sy] = P(a0), [ex, ey] = P(a1);
+      el('path', { class: 'arrow ' + (d > 0 ? 'cw' : 'ccw'), d: `M ${sx} ${sy} A ${R} ${R} 0 1 ${d > 0 ? 1 : 0} ${ex} ${ey}` }, inner);
+      const tx = -Math.sin(a1) * d, ty = Math.cos(a1) * d, nx = Math.cos(a1), ny = Math.sin(a1);
+      el('path', { d: `M ${ex + tx * 11} ${ey + ty * 11} L ${ex + nx * 8} ${ey + ny * 8} L ${ex - nx * 8} ${ey - ny * 8} Z`,
+        class: 'head ' + (d > 0 ? 'cw' : 'ccw') }, inner);
+      if (animate && !G.jam.size) {
+        const deg = G.kind === 'sq' ? 90 : 30;
+        inner.animate([{ transform: 'rotate(0deg)' }, { transform: `rotate(${d * deg}deg)` }], { duration: 700, easing: 'ease-in-out' });
+      }
+    }
+    g.addEventListener('click', () => clickCell(k, has));
+  }
+  if (animate && G.jam.size) svg.classList.add('shake');
+  const s = stats();
+  $('#nV').textContent = s.V; $('#nE').textContent = s.E; $('#nL').textContent = s.comp ? s.L : 0;
+  $('#nlab').textContent = G.kind === 'sq' ? '方塊' : '齒輪';
+  if (G.paint && tc) say(tc.ok ? '塗得出來！每個接點兩邊都不同色。' : '塗不出來：有一個接點兩邊一定同色。');
+}
+function clickCell(k, has) {
+  if (G.tool === 'cell') {
+    if (has) { G.cells.delete(k); for (const L of [...G.links]) if (L.split('|').includes(k)) G.links.delete(L); }
+    else G.cells.add(k);
+    G.dir.clear(); G.jam.clear(); draw(); return;
+  }
+  if (G.tool === 'link') { say('要接接點，點兩個' + (G.kind === 'sq' ? '方塊' : '齒輪') + '中間的虛線。'); return; }
+  if (!has) return;
+  spread(k);
+  const moved = G.dir.size - 1, idle = G.cells.size - G.dir.size;
+  if (G.jam.size) say(`<b class="bad">卡住了！</b>紅色閃的接點兩邊想往同一個方向轉，可是接在一起的兩個一定要反著轉。`);
+  else say(`轉得動。帶動了 ${moved} 個${idle ? `，有 ${idle} 個沒接上、不會動` : ''}。綠色順時針、藍色逆時針。`);
+  draw(true);
+}
+function say(t) { $('#say').innerHTML = t; }
+
+/* ---------- 按鈕 ---------- */
+function presets() {
+  const p = $('#presets'); p.innerHTML = '';
+  PRESETS[G.kind].forEach(([n, f]) => { const b = document.createElement('button'); b.className = 'btn'; b.textContent = n; b.onclick = () => { f(); say(''); draw(); }; p.appendChild(b); });
+}
+document.querySelectorAll('#kinds .btn').forEach(b => b.onclick = () => {
+  G.kind = b.dataset.k; document.querySelectorAll('#kinds .btn').forEach(x => x.classList.toggle('on', x === b));
+  G.rows = G.kind === 'sq' ? 5 : 5; G.cols = G.kind === 'sq' ? 5 : 5;
+  presets(); PRESETS[G.kind][0][1](); say(''); draw();
+});
+document.querySelectorAll('#tools .btn').forEach(b => b.onclick = () => {
+  G.tool = b.dataset.t; document.querySelectorAll('#tools .btn').forEach(x => x.classList.toggle('on', x === b));
+  say(G.tool === 'turn' ? '點一個' + (G.kind === 'sq' ? '方塊' : '齒輪') + '，讓它順時針轉一格。' : G.tool === 'link' ? '點兩個中間的虛線接起來，再點一次拆掉。' : '點虛線框放一個，點已經有的拿掉。');
+  draw();
+});
+$('#paint').onclick = e => { G.paint = !G.paint; e.target.classList.toggle('on', G.paint); if (!G.paint) say(''); draw(); };
+$('#reset').onclick = () => { G.dir.clear(); G.jam.clear(); say(''); draw(); };
+
+presets(); PRESETS.sq[0][1](); draw();
+say('點一個方塊，讓它順時針轉一格。');
+window.__ghost = { G, spread, stats, twoColor };
+</script>
+</body>
+</html>

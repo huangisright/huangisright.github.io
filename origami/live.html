@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小組紀錄｜方塊摺學</title>
+<link rel="icon" type="image/png" href="../icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<link href="../fonts/isright-hand.css" rel="stylesheet">
+<link href="o.css" rel="stylesheet">
+<style>
+.wrap{max-width:640px}
+.panel{margin-top:16px}
+.grp{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:10px}
+.grp .btn{font-size:20px;padding:10px}
+label{display:block;margin:12px 0 4px;font-size:17px}
+input[type=number]{width:110px;font-size:22px;text-align:center}
+textarea{width:100%;min-height:70px;resize:vertical}
+select{font-size:18px}
+.vef{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.vef input{width:100%}
+.sent{margin-top:10px;font-size:16px}
+.mine{margin-top:8px;border-top:1.5px dashed var(--faint);padding-top:8px;font-size:16px}
+.mine div{padding:3px 0}
+#who{font-family:var(--title);font-size:24px}
+.demo{background:var(--hl);padding:4px 10px;border-radius:8px;font-size:15px;display:inline-block;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>方塊摺學・小組紀錄</h1>
+<div id="demo"></div>
+
+<!-- 1. 輸入場次碼 -->
+<div id="s-code" class="panel box" style="display:none">
+  <label for="code">老師給的場次碼（6 個字）</label>
+  <div class="row"><input id="code" maxlength="6" style="width:170px;font-size:24px;letter-spacing:4px;text-transform:uppercase" autocomplete="off"><button class="btn big" id="go">進去</button></div>
+  <p id="codemsg" class="bad"></p>
+</div>
+
+<!-- 2. 選組別 -->
+<div id="s-group" class="panel" style="display:none">
+  <p id="title" class="muted"></p>
+  <h2>我們是哪一組？</h2>
+  <div class="grp" id="groups"></div>
+</div>
+
+<!-- 3. 紀錄 -->
+<div id="s-main" class="panel" style="display:none">
+  <div class="row" style="justify-content:space-between"><span id="who"></span><button class="btn" id="change">換組</button></div>
+  <p id="closed" class="bad" style="display:none">老師已經截止收件了，現在只能看，不能再送。</p>
+  <div class="row" id="tabs" style="margin-top:12px">
+    <button class="btn on" data-t="tower">疊塔</button>
+    <button class="btn" data-t="vef">點線面</button>
+    <button class="btn" data-t="card">機關卡</button>
+  </div>
+
+  <div class="box panel" data-p="tower">
+    <label>哥倫布方塊疊了幾個，撐到老師錄影 10 秒？</label>
+    <input type="number" id="n" min="0" max="99" inputmode="numeric">
+    <label>怎麼疊比較穩？（一句話）</label>
+    <textarea id="tnote" maxlength="150" placeholder="例如：凹角都朝同一邊"></textarea>
+    <button class="btn big" id="sendT" style="margin-top:10px">送出</button>
+    <div class="sent" id="mT"></div>
+  </div>
+
+  <div class="box panel" data-p="vef" style="display:none">
+    <label>數的是哪一個？</label>
+    <select id="model"></select>
+    <input id="mname" maxlength="20" placeholder="寫名字" style="display:none;margin-top:6px">
+    <div class="vef" style="margin-top:12px">
+      <div><label>點</label><input type="number" id="v" min="0" max="999" inputmode="numeric"></div>
+      <div><label>線</label><input type="number" id="e" min="0" max="999" inputmode="numeric"></div>
+      <div><label>面</label><input type="number" id="f" min="0" max="999" inputmode="numeric"></div>
+    </div>
+    <button class="btn big" id="sendV" style="margin-top:12px">送出</button>
+    <div class="sent" id="mV"></div>
+    <div class="mine" id="listV"></div>
+  </div>
+
+  <div class="box panel" data-p="card" style="display:none">
+    <p class="small muted" style="margin:0">明天要設計解謎遊戲。今天做的東西，可以變成哪一關？最多寫三張。</p>
+    <label>第幾張</label>
+    <div class="row" id="cardno"></div>
+    <label>用哪一個作品？</label>
+    <input id="cobj" maxlength="20" placeholder="例如：GHOSTkube" style="width:100%">
+    <label>它可以變成什麼關卡？</label>
+    <textarea id="cidea" maxlength="150" placeholder="例如：轉到某個形狀，面上的字才拼得出密碼"></textarea>
+    <label>玩家要做什麼才能過關？</label>
+    <textarea id="chow" maxlength="150"></textarea>
+    <button class="btn big" id="sendC" style="margin-top:10px">送出這一張</button>
+    <div class="sent" id="mC"></div>
+  </div>
+</div>
+<footer>方塊摺學・黃士祐 老師（IsRight）</footer>
+</div>
+
+<script type="module">
+import { api, DEMO, MODELS, cleanCode, esc } from './live-api.js';
+const $ = s => document.querySelector(s);
+const show = id => ['s-code', 's-group', 's-main'].forEach(x => $('#' + x).style.display = x === id ? '' : 'none');
+if (DEMO) $('#demo').innerHTML = '<span class="demo">範例模式：資料只存在這台電腦</span>';
+
+const qs = new URLSearchParams(location.search);
+let CODE = cleanCode(qs.get('r')), ROOM = null, GI = -1, SUBS = [], offR = null, offS = null, card = 1;
+
+function start() {
+  if (!CODE) { show('s-code'); $('#code').focus(); return; }
+  offR && offR(); offS && offS();
+  offR = api.watchRoom(CODE, r => {
+    if (!r) { CODE = ''; show('s-code'); $('#codemsg').textContent = '找不到這個場次碼，再看一次老師的螢幕。'; return; }
+    ROOM = r; $('#title').textContent = r.title || '';
+    const saved = +localStorage.getItem('origami-g-' + CODE);
+    if (GI < 0 && saved >= 0 && saved < r.groups.length && localStorage.getItem('origami-g-' + CODE) !== null) GI = saved;
+    if (GI < 0) { groups(); show('s-group'); } else { show('s-main'); main(); }
+  }, e => { show('s-code'); $('#codemsg').textContent = e; });
+  offS = api.watchSubs(CODE, s => { SUBS = s; if (GI >= 0) mine(); });
+}
+function groups() {
+  const g = $('#groups'); g.innerHTML = '';
+  ROOM.groups.forEach((n, i) => { const b = document.createElement('button'); b.className = 'btn'; b.textContent = n; b.onclick = () => { GI = i; localStorage.setItem('origami-g-' + CODE, i); show('s-main'); main(); }; g.appendChild(b); });
+}
+function main() {
+  $('#who').textContent = ROOM.groups[GI];
+  $('#closed').style.display = ROOM.open ? 'none' : '';
+  document.querySelectorAll('#s-main .btn.big').forEach(b => b.disabled = !ROOM.open);
+  mine();
+}
+const G = () => ROOM.groups[GI];
+const my = id => SUBS.find(s => s.id === id);
+function mine() {
+  if (!ROOM) return;
+  const t = my('tower_' + GI);
+  $('#mT').innerHTML = t ? `<span class="ok">已送出：${t.n} 個</span>${t.note ? '・' + esc(t.note) : ''}（再送一次會換成新的）` : '';
+  const vs = SUBS.filter(s => s.kind === 'vef' && s.id.startsWith('vef_' + GI + '_'));
+  $('#listV').innerHTML = vs.length ? '<b>我們送出的：</b>' + vs.map(s => `<div>${esc(s.m)}：點 ${s.v}、線 ${s.e}、面 ${s.f}</div>`).join('') : '';
+  const cn = $('#cardno'); cn.innerHTML = '';
+  for (let i = 1; i <= 3; i++) {
+    const b = document.createElement('button'), has = my(`card_${GI}_${i}`);
+    b.className = 'btn' + (i === card ? ' on' : ''); b.textContent = i + (has ? ' ✓' : '');
+    b.onclick = () => { card = i; fillCard(); mine(); }; cn.appendChild(b);
+  }
+}
+function fillCard() {
+  const c = my(`card_${GI}_${card}`);
+  $('#cobj').value = c ? c.m : ''; $('#cidea').value = c ? c.idea : ''; $('#chow').value = c ? c.how : '';
+  $('#mC').textContent = '';
+}
+async function send(box, id, data) {
+  const el = $(box); el.className = 'sent muted'; el.textContent = '送出中…';
+  try { await api.submit(CODE, id, { g: G(), ...data }); el.className = 'sent ok'; el.textContent = '送出了！'; }
+  catch (e) { el.className = 'sent bad'; el.textContent = e.message; }
+}
+const int = (id, max) => { const v = $(id).value.trim(); if (!/^\d+$/.test(v)) return null; const n = +v; return n <= max ? n : null; };
+
+$('#go').onclick = () => { CODE = cleanCode($('#code').value); $('#codemsg').textContent = ''; history.replaceState(null, '', '?r=' + CODE + (DEMO ? '&demo' : '')); start(); };
+$('#code').onkeydown = e => { if (e.key === 'Enter') $('#go').click(); };
+$('#change').onclick = () => { document.querySelectorAll('#s-main input, #s-main textarea').forEach(x => x.value = ''); document.querySelectorAll('.sent').forEach(x => x.textContent = ''); GI = -1; localStorage.removeItem('origami-g-' + CODE); groups(); show('s-group'); };
+document.querySelectorAll('#tabs .btn').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#tabs .btn').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('[data-p]').forEach(p => p.style.display = p.dataset.p === b.dataset.t ? '' : 'none');
+  if (b.dataset.t === 'card') fillCard();
+});
+MODELS.forEach(m => $('#model').insertAdjacentHTML('beforeend', `<option value="${m.id}">${m.name}</option>`));
+$('#model').onchange = () => { $('#mname').style.display = $('#model').value === 'other' ? '' : 'none'; };
+
+$('#sendT').onclick = () => {
+  const n = int('#n', 99); if (n === null) { $('#mT').className = 'sent bad'; $('#mT').textContent = '請填 0 到 99 的整數'; return; }
+  send('#mT', 'tower_' + GI, { kind: 'tower', n, note: $('#tnote').value.trim().slice(0, 150) });
+};
+$('#sendV').onclick = () => {
+  const v = int('#v', 999), e = int('#e', 999), f = int('#f', 999), id = $('#model').value;
+  if (v === null || e === null || f === null) { $('#mV').className = 'sent bad'; $('#mV').textContent = '點、線、面都要填整數'; return; }
+  let name = MODELS.find(m => m.id === id).name;
+  if (id === 'other') { name = $('#mname').value.trim().slice(0, 20); if (!name) { $('#mV').className = 'sent bad'; $('#mV').textContent = '寫一下這個立體的名字'; return; } }
+  const key = id === 'other' ? 'other' + (Array.from(name).reduce((h, c) => (h * 31 + c.codePointAt(0)) >>> 0, 7) % 100000) : id;
+  send('#mV', `vef_${GI}_${key}`, { kind: 'vef', m: name, v, e, f });
+};
+$('#sendC').onclick = () => {
+  const m = $('#cobj').value.trim().slice(0, 20), idea = $('#cidea').value.trim().slice(0, 150), how = $('#chow').value.trim().slice(0, 150);
+  if (!idea) { $('#mC').className = 'sent bad'; $('#mC').textContent = '至少寫「可以變成什麼關卡」'; return; }
+  send('#mC', `card_${GI}_${card}`, { kind: 'card', m, idea, how });
+};
+start();
+</script>
+</body>
+</html>

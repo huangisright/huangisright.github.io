@@ -633,6 +633,43 @@
      ]
     },
     {
+     "id": "origami",
+     "name": "方塊摺學",
+     "dz": "cube",
+     "note": "摺壞的那一張，通常教最多。",
+     "items": [
+      {
+       "t": "方塊摺學（總頁）",
+       "d": "小學資優 STEAM 課「用STEAM玩創意」的三個互動頁",
+       "u": "https://huangisright.github.io/origami/",
+       "stu": 1
+      },
+      {
+       "t": "立體觀察台",
+       "d": "正方體、哥倫布方塊、切角到截半立方體；點選數點線面，算 點−線＋面",
+       "u": "https://huangisright.github.io/origami/solids.html",
+       "stu": 1
+      },
+      {
+       "t": "轉向推理台",
+       "d": "GHOSTkube 方塊／齒輪的接點與轉向，會不會卡住",
+       "u": "https://huangisright.github.io/origami/ghost.html",
+       "stu": 1
+      },
+      {
+       "t": "小組紀錄（學生）",
+       "d": "輸入場次碼，送疊塔、點線面、機關卡",
+       "u": "https://huangisright.github.io/origami/live.html",
+       "stu": 1
+      },
+      {
+       "t": "課堂紀錄牆（老師）",
+       "d": "開場次、投影 QR、即時看全班紀錄、匯出表格",
+       "u": "https://huangisright.github.io/origami/board.html"
+      }
+     ]
+    },
+    {
      "id": "misc",
      "name": "其他課堂頁面",
      "dz": "wind",

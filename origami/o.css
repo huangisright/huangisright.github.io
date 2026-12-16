@@ -1,0 +1,33 @@
+/* 方塊摺學：共用樣式（跟 IsRight 入口同一套手繪風） */
+:root{--paper:#fdfcf8;--ink:#1b1b1b;--pencil:#77756f;--faint:#d9d6cc;--marker:#d4472b;--hl:#fff2a8;
+--orange:#f2a33a;--navy:#33499a;--ok:#2b8a3e;
+--title:"IsRight Hand","LXGW WenKai TC","Kaiti TC","KaiTi",serif;
+--wob:255px 15px 225px 15px/15px 225px 15px 255px;--wob2:15px 255px 15px 225px/225px 15px 255px 15px}
+@media (prefers-color-scheme:dark){:root{--paper:#1c1d1f;--ink:#ecebe6;--pencil:#9c9a93;--faint:#3a3b3e;--marker:#ff7a5c;--hl:#4a4320;--navy:#8ea2ec;--ok:#69db7c}}
+*{box-sizing:border-box}html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 "LXGW WenKai TC","Kaiti TC","KaiTi",serif}
+.wrap{max-width:1000px;margin:0 auto;padding:22px 16px 60px}
+a{color:inherit}
+.crumb{font-size:15px;color:var(--pencil)}.crumb a{text-decoration:underline dotted}
+h1{font-family:var(--title);margin:4px 0 0;font-size:40px;font-weight:700;line-height:1.15}
+h2{font-family:var(--title);font-size:26px;margin:26px 0 8px;font-weight:700;display:inline-block;padding:0 6px;background:linear-gradient(transparent 55%,var(--hl) 55%)}
+.sub{color:var(--pencil);font-size:16px;margin:6px 0 0}
+.btn{font:inherit;font-size:17px;color:var(--ink);background:transparent;border:2.2px solid var(--ink);border-radius:var(--wob);padding:5px 14px;cursor:pointer;line-height:1.4}
+.btn:nth-child(even){border-radius:var(--wob2)}
+.btn:hover{background:var(--hl)}
+.btn.on{background:var(--ink);color:var(--paper)}
+.btn.big{font-size:20px;padding:8px 20px}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.box{border:2.2px solid var(--ink);border-radius:var(--wob);padding:12px 14px}
+.box:nth-of-type(even){border-radius:var(--wob2)}
+.muted{color:var(--pencil)}
+.small{font-size:15px}
+table.t{border-collapse:collapse;width:100%;font-size:17px}
+table.t th,table.t td{border-bottom:1.5px dashed var(--faint);padding:6px 8px;text-align:center}
+table.t th{font-family:var(--title);font-size:19px;border-bottom:2px solid var(--ink)}
+table.t td:first-child,table.t th:first-child{text-align:left}
+input,select,textarea{font:inherit;color:var(--ink);background:transparent;border:2px solid var(--ink);border-radius:10px;padding:6px 10px}
+input:focus,select:focus,textarea:focus{outline:none;background:var(--hl)}
+.ok{color:var(--ok)}.bad{color:var(--marker)}
+footer{margin-top:40px;color:var(--pencil);font-size:14px}
