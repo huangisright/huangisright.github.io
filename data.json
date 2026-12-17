@@ -767,6 +767,19 @@
      ]
     },
     {
+     "id": "invest",
+     "name": "投資研究",
+     "dz": "list",
+     "note": "規則寫下來，才知道它錯在哪裡。",
+     "items": [
+      {
+       "t": "IsRight Lab · 祐見（台股雷達）",
+       "d": "大盤水位、營收加速榜、內部人轉讓與 ETF 重疊；個人持股只存在自己的裝置",
+       "u": "https://huangisright.github.io/tw-stock-radar/"
+      }
+     ]
+    },
+    {
      "id": "music",
      "name": "吉他與音樂",
      "dz": "guitar",
@@ -822,6 +835,11 @@
    "name": "escape-workshop",
    "t": "密室工坊",
    "site": "https://huangisright.github.io/escape-workshop/"
+  },
+  {
+   "name": "tw-stock-radar",
+   "t": "IsRight Lab · 祐見（台股雷達）",
+   "site": "https://huangisright.github.io/tw-stock-radar/"
   },
   {
    "name": "huangisright.github.io",
