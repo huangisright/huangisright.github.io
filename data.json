@@ -717,6 +717,11 @@
        "u": "https://huangisright.github.io/isright-tools/roll-call/"
       },
       {
+       "t": "出隊報到",
+       "d": "帶學生參訪、比賽：學生掃 QR 報到看行程，老師看板一眼看出誰還沒到",
+       "u": "https://huangisright.github.io/isright-tools/field-trip/"
+      },
+      {
        "t": "IGP 產生器",
        "d": "資料只在瀏覽器處理",
        "u": "https://huangisright.github.io/isright-tools/igp/"
