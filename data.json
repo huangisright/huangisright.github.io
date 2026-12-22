@@ -406,7 +406,7 @@
       },
       {
        "t": "代數拾光",
-       "d": "同一件事換一種寫法就看見了・目前 3 個單元，每單元都是一線數光的紀錄版",
+       "d": "同一件事換一種寫法就看見了・目前 4 個單元，每單元都是一線數光的紀錄版",
        "page": "alg",
        "items": [
         {
@@ -428,6 +428,11 @@
         {
          "t": "一盒裡有幾顆",
          "u": "https://huangisright.github.io/explore-island/alg-u3.html",
+         "stu": 1
+        },
+        {
+         "t": "六顆珠子有多重",
+         "u": "https://huangisright.github.io/explore-island/alg-u4.html",
          "stu": 1
         }
        ],
