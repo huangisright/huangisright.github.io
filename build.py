@@ -132,6 +132,8 @@ def li(it, root):
     tags = ""
     if it.get("stu"):
         tags += '<span class="tag">給學生</span>'
+    if it.get("off"):
+        tags += '<span class="tag c">未開放</span>'
     if it.get("type") and it["type"] != "html":
         tags += f'<span class="tag c">{TYPE_LABEL.get(it["type"], "Claude")}</span>'
     d = f'<span class="d">{esc(it["d"])}</span>' if it.get("d") else ""
