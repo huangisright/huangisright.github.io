@@ -406,7 +406,7 @@
       },
       {
        "t": "代數拾光",
-       "d": "同一件事換一種寫法就看見了・目前 2 個單元，每單元都是一線數光的紀錄版",
+       "d": "同一件事換一種寫法就看見了・目前 3 個單元，每單元都是一線數光的紀錄版",
        "page": "alg",
        "items": [
         {
@@ -423,6 +423,11 @@
         {
          "t": "同一塊面積，兩種算法",
          "u": "https://huangisright.github.io/explore-island/alg-u2.html",
+         "stu": 1
+        },
+        {
+         "t": "一盒裡有幾顆",
+         "u": "https://huangisright.github.io/explore-island/alg-u3.html",
          "stu": 1
         }
        ],
