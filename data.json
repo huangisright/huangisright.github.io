@@ -442,6 +442,26 @@
         }
        ],
        "stu": 1
+      },
+      {
+       "t": "進階專題讀本",
+       "d": "自學讀本的線上版，目前試讀第 1A 份（要登入）",
+       "page": "reader",
+       "items": [
+        {
+         "t": "骨架決定一切（1A 試讀）",
+         "d": "快篩、入口、卡關、骨架四段；還在試讀，先不開放給全班",
+         "u": "https://huangisright.github.io/explore-island/rd-1a.html",
+         "stu": 1,
+         "off": 1
+        },
+        {
+         "t": "讀本紀錄（老師）",
+         "d": "看每個人讀到哪裡、停在哪一題",
+         "u": "https://huangisright.github.io/explore-island/rd-view.html"
+        }
+       ],
+       "stu": 1
       }
      ]
     },
