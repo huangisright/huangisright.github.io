@@ -903,9 +903,9 @@
      "note": "騎了一千多公里，才發現金門其實有坡。",
      "items": [
       {
-       "t": "我的 Strava 運動紀錄",
-       "d": "跑步、騎車的趨勢與分析，Strava 即時資料，只有自己開得了",
-       "u": "https://claude.ai/artifact/2Zen4FmWySKfmwqiYWLtuJ",
+       "t": "我的運動",
+       "d": "跑步課表、跑步、騎車、總覽四個分頁，Strava 即時資料，只有自己開得了",
+       "u": "https://claude.ai/artifact/3493hNt3DbUJdLfySLKov9",
        "type": "Dashboard"
       }
      ]
