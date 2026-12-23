@@ -478,6 +478,13 @@
        "stu": 1
       },
       {
+       "t": "不計時練習（還沒開放）",
+       "d": "一次 3 題：以前沒做對的、沒寫過的；可看提示，做完才看詳解",
+       "u": "https://huangisright.github.io/GiftedMath/trml/free.html",
+       "stu": 1,
+       "off": 1
+      },
+      {
        "t": "我的分析",
        "d": "學生用分析密碼看自己的題型強弱與錯題",
        "u": "https://huangisright.github.io/GiftedMath/trml/me.html",
