@@ -411,7 +411,7 @@
       },
       {
        "t": "代數拾光",
-       "d": "同一件事換一種寫法就看見了・目前 5 個單元，每單元都是一線數光的紀錄版",
+       "d": "同一件事換一種寫法就看見了・十個單元，都是一線數光的紀錄版",
        "page": "alg",
        "items": [
         {
@@ -443,6 +443,31 @@
         {
          "t": "兩個答案何時碰在一起",
          "u": "https://huangisright.github.io/explore-island/alg-u5.html",
+         "stu": 1
+        },
+        {
+         "t": "同一個次方有幾條路",
+         "u": "https://huangisright.github.io/explore-island/alg-u6.html",
+         "stu": 1
+        },
+        {
+         "t": "方格一圈圈長大",
+         "u": "https://huangisright.github.io/explore-island/alg-u7.html",
+         "stu": 1
+        },
+        {
+         "t": "算式機能交換嗎",
+         "u": "https://huangisright.github.io/explore-island/alg-u8.html",
+         "stu": 1
+        },
+        {
+         "t": "離哪個點比較近",
+         "u": "https://huangisright.github.io/explore-island/alg-u9.html",
+         "stu": 1
+        },
+        {
+         "t": "多買一張，哪種票划算",
+         "u": "https://huangisright.github.io/explore-island/alg-u10.html",
          "stu": 1
         }
        ],
