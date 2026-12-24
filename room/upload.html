@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>教師內容上傳｜IsRight 的教室</title>
+<style>:root{color-scheme:light dark}body{font:17px/1.6 "PingFang TC","Noto Sans TC",sans-serif;max-width:720px;margin:auto;padding:24px 16px}button,input{font:inherit;min-height:44px}button{padding:6px 18px}progress{width:100%;height:20px}li.bad{color:#d1422a}</style></head><body>
+<h1>教師內容上傳</h1><p>選「教師內容包」資料夾裡的 .tpack 檔，可以一次全選。同一個單元再傳一次就是更新。</p>
+<p id="who">載入中…</p><div id="app" hidden><input type="file" id="pick" accept=".tpack" multiple><button id="go">上傳</button><p><progress id="bar" value="0" max="1"></progress><br><span id="st"></span></p><ul id="log"></ul></div>
+<p><a href="./">回教室</a></p>
+<script src="/explore-island/firebase-config.js"></script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import { getFirestore, doc, setDoc, Bytes } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+const app = initializeApp(window.ISLAND_FIREBASE), auth = getAuth(app), db = getFirestore(app), $ = i => document.getElementById(i);
+onAuthStateChanged(auth, u => { const ok = u && u.email.toLowerCase() === "kb5936@cnc.km.edu.tw";
+  $("app").hidden = !ok; $("who").textContent = u ? u.email + (ok ? "" : "　這個帳號不能上傳。") : "";
+  if (!ok) { const b = document.createElement("button"); b.textContent = "用管理者帳號登入"; b.onclick = () => { const p = new GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" }); signInWithPopup(auth, p).catch(e => $("who").append(" " + e.code)); }; $("who").append(" ", b); } });
+// .tpack：前 4 位元組是標頭長度，接著標頭 JSON {code, docs:[{id, from, last, sizes:[…]}]}，後面是圖檔照順序接起來
+const read = async f => { const b = new Uint8Array(await f.arrayBuffer()), n = new DataView(b.buffer).getUint32(0), h = JSON.parse(new TextDecoder().decode(b.slice(4, 4 + n))); let at = 4 + n;
+  return h.docs.map(d => ({ id: d.id, data: { from: d.from, last: d.last, updated: new Date().toISOString(), p: d.sizes.map(s => Bytes.fromUint8Array(b.slice(at, at += s))) } })); };
+const log = (t, bad) => { const l = document.createElement("li"); l.textContent = t; if (bad) l.className = "bad"; $("log").prepend(l); };
+$("go").onclick = async () => { const fs = [...$("pick").files]; if (!fs.length) return; $("go").disabled = true; $("bar").max = fs.length; let i = 0, bad = 0;
+  for (const f of fs) { $("st").textContent = `${i}／${fs.length}　${f.name}`; try { for (const d of await read(f)) await setDoc(doc(db, "room", d.id), d.data); log(f.name + "　完成"); } catch (e) { bad++; log(f.name + "　失敗：" + (e.code || e.message), 1); } $("bar").value = ++i; }
+  $("st").textContent = bad ? `${bad} 個沒有成功，看下面紅字。` : `全部完成，共 ${i} 個。`; $("go").disabled = false; };
+</script></body></html>

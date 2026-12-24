@@ -873,6 +873,17 @@
      "note": "為了少做一件重複的事，花三天寫一個工具。值得。",
      "items": [
       {
+       "t": "IsRight 的教室",
+       "d": "所有單元一頁看完：QR Code、短網址、學習單；老師登入後可開簡報與教師版",
+       "u": "room/",
+       "stu": 1
+      },
+      {
+       "t": "IsRight 的教室：教師內容上傳",
+       "d": "簡報或教師版更新時用，只有管理者帳號能上傳",
+       "u": "room/upload.html"
+      },
+      {
        "t": "IsRight 工具箱（總目錄）",
        "u": "https://huangisright.github.io/isright-tools/"
       },
