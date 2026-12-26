@@ -1,7 +1,7 @@
 /* IsRight 的教室：上課用的筆。老師登入後才會出現。
    一堂課＝從寫第一筆到按「下課存檔」。筆跡存成線條（不是圖），座標以頁寬 10000 為單位，換螢幕大小也對得準。
    寫的時候每 2 秒存一次在這台裝置，每 30 秒存一次到雲端 ink/{自己}/…；只有自己讀得到。
-   頁的代號：822/d12＝八下2 簡報第 12 頁（投影版和教師版共用），k＝教師版學習單，s＝學習單，f＝摺紙步驟；b1、b2＝白板，from 記從哪一頁岔出去。 */
+   頁的代號：822/d12＝八下2 簡報第 12 頁（投影版和教師版共用），k＝教師版學習單，s＝學習單，f＝摺紙步驟，h＝衝刺講義；b1、b2＝白板，from 記從哪一頁岔出去。 */
 window.INK = (() => {
   const $ = s => document.querySelector(s), COLORS = ["#e0301e", "#1f5fd0", "#111111", "#f5c400", "#ffffff"], NAMES = ["紅", "藍", "黑", "黃", "白"], W = [24, 42, 80];
   let api, store = null, L = null, on = false, tool = "pen", color = 0, wid = 1, undo = [], pre = [], seen = "", penSeen = false, tLocal, tCloud, dirty = false, busy = null;
