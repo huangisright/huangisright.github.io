@@ -3,7 +3,7 @@
 
 用法：python3 build.py        （在這個資料夾裡跑；會寫出 index.html 與 c/*.html）
 
-- 首頁只放分類卡片，點了進到 c/<分類>.html，不在首頁展開。
+- 首頁在 home.py：依「我現在要做什麼」分成七扇門。c/<分類>.html 仍照主題產生，舊連結不會失效。
 - 「未完成」＝ data.json 的 drafts（多半是 Claude 上做的試作版，檔案在 draft/）。
   確認完成時：把 draft/<slug>.html 搬到 <分類 id>/，再把那一筆從 drafts 移到該分類的 items。
 - 「GitHub 專案」＝ data.json 的 repos。
@@ -244,26 +244,7 @@ open(os.path.join(HERE, "c", "repos.html"), "w", encoding="utf-8").write(page("G
 me = ('<svg class="doodle-me" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="13" r="8"/>'
       '<path d="M32 21 L32.5 42"/><path d="M32.5 42 L24 59"/><path d="M32.5 42 L41 58"/>'
       '<path d="M32 28 L20 35"/><path d="M32 28 L47 21"/><path d="M47 21 L58 6 L61 22 Z"/></svg>')
-body = (f'<header>{me}<div><h1>IsRight 的入口</h1><p class="sub">教學頁面、課堂工具，還有要丟給學生的連結。</p></div></header>'
-        '<input id="q" type="search" placeholder="找東西……" autocomplete="off" aria-label="搜尋全部"><div id="results"></div><div id="shelves">')
-for shelf in D["shelves"]:
-    body += f'<section class="shelf"><h2>{esc(shelf["name"])}</h2><div class="cards">'
-    for c in shelf["cats"]:
-        n = count(c["items"]); nd = draft_count.get(c["id"], 0)
-        sub = f"{n} 個" + (f"・試作 {nd}" if nd else "") if n else f"試作 {nd} 個，在未完成"
-        body += card(f'c/{c["id"]}.html', c["name"], c["dz"], sub, dashed=(n == 0))
-    body += "</div></section>"
-body += '<section class="shelf"><h2>其他</h2><div class="cards">'
-body += card("c/repos.html", "GitHub 專案", "repo", f'{len(D["repos"])} 個 repo')
-body += card("c/draft.html", "未完成", "draft", f"{len(drafts)} 個試作版", dashed=True)
-body += "</div></section></div>"
-body += '<footer>虛線框＝還沒完成的。滑鼠移到卡片上，卡片會歪一下。</footer>'
-body += ("<script>const IDX=" + json.dumps(search_index, ensure_ascii=False) + """;
-const q=document.getElementById("q"),R=document.getElementById("results"),S=document.getElementById("shelves");
-const e=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-q.addEventListener("input",()=>{const t=q.value.trim().toLowerCase();if(!t){R.innerHTML="";S.hidden=false;return;}
-S.hidden=true;const h=IDX.filter(i=>(i.t+i.d+i.c+(i.stu?"給學生":"")).toLowerCase().includes(t));
-R.innerHTML=h.length?'<ul class="items">'+h.map(i=>`<li><a href="${e(i.u)}" target="_blank" rel="noopener">${e(i.t)}</a><span class="d">${e(i.c)}</span>${i.stu?'<span class="tag">給學生</span>':''}<button class="copy" data-u="${e(i.u)}">複製連結</button></li>`).join("")+"</ul>":'<p class="note">什麼都沒有。也許它還在你的腦袋裡，還沒做出來。</p>';});
-</script>""")
+import home
+body, n_home = home.body(D, DOODLES, me, esc)
 open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(page("IsRight 入口", body, ""))
-print(f"index.html＋c/ 共 {len(os.listdir(os.path.join(HERE, 'c')))} 頁；搜尋索引 {len(search_index)} 筆")
+print(f"index.html＋c/ 共 {len(os.listdir(os.path.join(HERE, 'c')))} 頁；首頁可搜尋 {n_home} 筆")

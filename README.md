@@ -8,6 +8,11 @@
 2. 在這個資料夾跑 `python3 build.py`，會重產 `index.html` 與 `c/*.html`。
 3. 推上 GitHub（或請 Claude 推）。
 
+## 首頁的七扇門（2026-12-26 起）
+
+首頁由 `home.py` 產生：上課、給學生、看紀錄、備課與行政、影片、生活、倉庫。每一頁只放一扇門，規則在 `door()`。
+新增影片：在 `data.json` 的 `videos.items` 加一筆（`k` 是影片集頁面的代號，`g` 是分組）。
+
 ## 未完成 → 完成
 
 確認某一頁完成後：把 `draft/<slug>.html` 搬到該分類的資料夾，再把它從 `drafts` 移到該分類的 `items`。
