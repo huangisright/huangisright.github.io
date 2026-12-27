@@ -1521,6 +1521,97 @@
     "u": "https://claude.ai/artifact/7JGCWVqXtb16dNbRuGdwnG"
    },
    {
+    "t": "一刀剪下去，剪得出星星嗎？",
+    "k": "fold1",
+    "g": "圖形裡的巧合（平面圖形）",
+    "d": "1:12",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "不同形狀，剪幾刀就能互相變？",
+    "k": "dudny",
+    "g": "圖形裡的巧合（平面圖形）",
+    "d": "1:18",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "不用爬上去，怎麼知道有多高？",
+    "k": "thale",
+    "g": "圖形裡的巧合（平面圖形）",
+    "d": "1:21",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "怎麼走最近？",
+    "k": "river",
+    "g": "圖形裡的巧合（平面圖形）",
+    "d": "1:16",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "知道三個圓，第四個有多大？",
+    "k": "kissc",
+    "g": "圖形裡的巧合（平面圖形）",
+    "d": "1:23",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "為什麼 17 邊可以，7 邊卻不行？",
+    "k": "gon17",
+    "g": "圖形裡的巧合（平面圖形）",
+    "d": "1:20",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "圖案千變萬化，排法為什麼只有這麼多？",
+    "k": "wall17",
+    "g": "圖形裡的巧合（平面圖形）",
+    "d": "1:16",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "正五邊形不行，那其他的呢？",
+    "k": "pentl",
+    "g": "圖形裡的巧合（平面圖形）",
+    "d": "1:20",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "怎麼切，圓的大小加起來都一樣？",
+    "k": "sanga",
+    "g": "圖形裡的巧合（平面圖形）",
+    "d": "1:18",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "不量高，算得出三角形的面積嗎？",
+    "k": "heron",
+    "g": "圖形裡的巧合（平面圖形）",
+    "d": "1:18",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "車子往前走，它走出什麼路線？",
+    "k": "cyclo",
+    "g": "圖形裡的巧合（平面圖形）",
+    "d": "1:19",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "少了一樣工具，還畫得出來嗎？",
+    "k": "mohr",
+    "g": "圖形裡的巧合（平面圖形）",
+    "d": "1:24",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "不管形狀多怪，都切得公平嗎？",
+    "k": "pancake",
+    "g": "圖形裡的巧合（平面圖形）",
+    "d": "1:21",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
     "t": "剪開莫比烏斯帶，會變成幾個圈？",
     "k": "mobius",
     "g": "球、地圖和奇怪的空間（立體與空間）",
@@ -1675,6 +1766,90 @@
     "g": "球、地圖和奇怪的空間（立體與空間）",
     "d": "1:15",
     "u": "https://claude.ai/artifact/7JGCWVqXtb16dNbRuGdwnG"
+   },
+   {
+    "t": "把螞蟻放大一百倍，會怎樣？",
+    "k": "elegs",
+    "g": "球、地圖和奇怪的空間（立體與空間）",
+    "d": "1:21",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "為什麼不能多，也不能少？",
+    "k": "soccer",
+    "g": "球、地圖和奇怪的空間（立體與空間）",
+    "d": "1:22",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "手一折，為什麼就變硬了？",
+    "k": "pizzaf",
+    "g": "球、地圖和奇怪的空間（立體與空間）",
+    "d": "1:28",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "全部都是直的，怎麼會彎？",
+    "k": "hyper",
+    "g": "球、地圖和奇怪的空間（立體與空間）",
+    "d": "1:18",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "除了正方體，還有哪些形狀？",
+    "k": "fdice",
+    "g": "球、地圖和奇怪的空間（立體與空間）",
+    "d": "1:23",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "三個環，兩兩都沒有扣住？",
+    "k": "borro",
+    "g": "球、地圖和奇怪的空間（立體與空間）",
+    "d": "1:25",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "不剪不撕，裡面能翻到外面嗎？",
+    "k": "evert",
+    "g": "球、地圖和奇怪的空間（立體與空間）",
+    "d": "1:29",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "沒有加重，也能當不倒翁嗎？",
+    "k": "gomboc",
+    "g": "球、地圖和奇怪的空間（立體與空間）",
+    "d": "1:30",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "一直挖，體積和表面積會怎樣？",
+    "k": "menger",
+    "g": "球、地圖和奇怪的空間（立體與空間）",
+    "d": "1:17",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "在十二面體上旅行，走得完嗎？",
+    "k": "hamil",
+    "g": "球、地圖和奇怪的空間（立體與空間）",
+    "d": "1:26",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "維度越高，球占的空間越少？",
+    "k": "hball",
+    "g": "球、地圖和奇怪的空間（立體與空間）",
+    "d": "1:20",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "圓形、正方形、三角形的洞都塞得住？",
+    "k": "plug3",
+    "g": "球、地圖和奇怪的空間（立體與空間）",
+    "d": "1:20",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
    },
    {
     "t": "有沒有最大的質數？",
@@ -1844,6 +2019,97 @@
     "g": "數字藏著什麼規則（數與質數）",
     "d": "1:17",
     "u": "https://claude.ai/artifact/7JGCWVqXtb16dNbRuGdwnG"
+   },
+   {
+    "t": "這樣也能算乘法嗎？",
+    "k": "peasant",
+    "g": "數字藏著什麼規則（數與質數）",
+    "d": "1:20",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "每個數都拆得出來嗎？",
+    "k": "foursq",
+    "g": "數字藏著什麼規則（數與質數）",
+    "d": "1:22",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "哪些質數做得到？",
+    "k": "p4k1",
+    "g": "數字藏著什麼規則（數與質數）",
+    "d": "1:25",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "最後都會變成迴文嗎？",
+    "k": "lychr",
+    "g": "數字藏著什麼規則（數與質數）",
+    "d": "1:26",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "前面五個都對，第六個呢？",
+    "k": "fermw",
+    "g": "數字藏著什麼規則（數與質數）",
+    "d": "1:27",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "會一直給下去嗎？",
+    "k": "n2n41",
+    "g": "數字藏著什麼規則（數與質數）",
+    "d": "1:23",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "電腦為什麼算錯？",
+    "k": "float",
+    "g": "數字藏著什麼規則（數與質數）",
+    "d": "1:26",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "怎麼數？",
+    "k": "bin10",
+    "g": "數字藏著什麼規則（數與質數）",
+    "d": "1:25",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "為什麼剛好是 1、3、9、27？",
+    "k": "terna",
+    "g": "數字藏著什麼規則（數與質數）",
+    "d": "1:22",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "往左寫不完的數，也能算嗎？",
+    "k": "padic",
+    "g": "數字藏著什麼規則（數與質數）",
+    "d": "1:25",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "不管想什麼數，答案為什麼都一樣？",
+    "k": "m1089",
+    "g": "數字藏著什麼規則（數與質數）",
+    "d": "1:22",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "不用查日曆，怎麼算？",
+    "k": "dooms",
+    "g": "數字藏著什麼規則（數與質數）",
+    "d": "1:23",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "這麼大的數，尾巴怎麼數？",
+    "k": "fact0",
+    "g": "數字藏著什麼規則（數與質數）",
+    "d": "1:22",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
    },
    {
     "t": "紙對折 42 次，會有多厚？",
@@ -2026,6 +2292,90 @@
     "u": "https://claude.ai/artifact/7JGCWVqXtb16dNbRuGdwnG"
    },
    {
+    "t": "30 個人要握幾次？",
+    "k": "shake",
+    "g": "一直重複下去會怎樣（數列與規律）",
+    "d": "1:20",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "站在哪裡會留到最後？",
+    "k": "joseph",
+    "g": "一直重複下去會怎樣（數列與規律）",
+    "d": "1:16",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "明明隨便跳，怎麼會有圖案？",
+    "k": "chaosg",
+    "g": "一直重複下去會怎樣（數列與規律）",
+    "d": "1:30",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "一直包進去，答案是多少？",
+    "k": "nestr",
+    "g": "一直重複下去會怎樣（數列與規律）",
+    "d": "1:18",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "一粒一粒放，會排出什麼圖案？",
+    "k": "sandp",
+    "g": "一直重複下去會怎樣（數列與規律）",
+    "d": "1:22",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "數列的祕密藏在相減裡？",
+    "k": "diffs",
+    "g": "一直重複下去會怎樣（數列與規律）",
+    "d": "1:18",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "一次一階或兩階，為什麼是費氏數列？",
+    "k": "stair",
+    "g": "一直重複下去會怎樣（數列與規律）",
+    "d": "1:19",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "巴斯卡三角形裡，還有什麼？",
+    "k": "pow11",
+    "g": "一直重複下去會怎樣（數列與規律）",
+    "d": "1:26",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "數一數奇數和偶數，最後都掉進 123？",
+    "k": "hole123",
+    "g": "一直重複下去會怎樣（數列與規律）",
+    "d": "1:26",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "第 30 天長滿，哪一天長滿一半？",
+    "k": "lily",
+    "g": "一直重複下去會怎樣（數列與規律）",
+    "d": "1:19",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "剛好也排得成正方形嗎？",
+    "k": "cannon",
+    "g": "一直重複下去會怎樣（數列與規律）",
+    "d": "1:31",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "把一個數拆開，種類會多快變多？",
+    "k": "parti",
+    "g": "一直重複下去會怎樣（數列與規律）",
+    "d": "1:21",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
     "t": "幾個人，就會有兩人同一天生日？",
     "k": "bday",
     "g": "運氣可以算嗎（機率）",
@@ -2194,6 +2544,90 @@
     "u": "https://claude.ai/artifact/7JGCWVqXtb16dNbRuGdwnG"
    },
    {
+    "t": "洗到多少次才夠亂？",
+    "k": "riffl",
+    "g": "運氣可以算嗎（機率）",
+    "d": "1:22",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "52 張牌有多少種排法？",
+    "k": "fact52",
+    "g": "運氣可以算嗎（機率）",
+    "d": "1:25",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "人編的和丟出來的，差在哪裡？",
+    "k": "trueh",
+    "g": "運氣可以算嗎（機率）",
+    "d": "1:23",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "最弱的那個人，為什麼最有利？",
+    "k": "truel",
+    "g": "運氣可以算嗎（機率）",
+    "d": "1:24",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "連進三球，下一球比較準？",
+    "k": "hothd",
+    "g": "運氣可以算嗎（機率）",
+    "d": "1:26",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "一定會中嗎？",
+    "k": "p63",
+    "g": "運氣可以算嗎（機率）",
+    "d": "1:18",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "各等 15 分鐘，碰得到面嗎？",
+    "k": "meet1",
+    "g": "運氣可以算嗎（機率）",
+    "d": "1:25",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "拼得成三角形的機會多大？",
+    "k": "brk3",
+    "g": "運氣可以算嗎（機率）",
+    "d": "1:19",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "差一個維度，差在哪裡？",
+    "k": "polya",
+    "g": "運氣可以算嗎（機率）",
+    "d": "1:22",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "連續 7 次正面，很奇怪嗎？",
+    "k": "run7",
+    "g": "運氣可以算嗎（機率）",
+    "d": "1:19",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "每個人只比亂猜好一點，合起來呢？",
+    "k": "jury",
+    "g": "運氣可以算嗎（機率）",
+    "d": "1:23",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "電腦看到「中獎」兩個字，怎麼想？",
+    "k": "bayes",
+    "g": "運氣可以算嗎（機率）",
+    "d": "1:34",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
     "t": "驗出陽性，就一定有病嗎？",
     "k": "test",
     "g": "數字怎麼騙人（統計與生活）",
@@ -2342,6 +2776,90 @@
     "g": "數字怎麼騙人（統計與生活）",
     "d": "1:20",
     "u": "https://claude.ai/artifact/7JGCWVqXtb16dNbRuGdwnG"
+   },
+   {
+    "t": "亂猜的平均，為什麼那麼準？",
+    "k": "oxgue",
+    "g": "數字怎麼騙人（統計與生活）",
+    "d": "1:23",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "沒有人變厲害，平均怎麼會上升？",
+    "k": "rogrs",
+    "g": "數字怎麼騙人（統計與生活）",
+    "d": "1:22",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "錢多久會變兩倍？",
+    "k": "rul72",
+    "g": "數字怎麼騙人（統計與生活）",
+    "d": "1:17",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "百分比為什麼會多出來？",
+    "k": "r101",
+    "g": "數字怎麼騙人（統計與生活）",
+    "d": "1:21",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "怎麼分才公平？",
+    "k": "alaba",
+    "g": "數字怎麼騙人（統計與生活）",
+    "d": "1:30",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "塞車是從哪裡來的？",
+    "k": "phjam",
+    "g": "數字怎麼騙人（統計與生活）",
+    "d": "1:19",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "是運氣不好嗎？",
+    "k": "queu3",
+    "g": "數字怎麼騙人（統計與生活）",
+    "d": "1:25",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "一個人告訴兩個人，幾天全校都知道？",
+    "k": "rumor",
+    "g": "數字怎麼騙人（統計與生活）",
+    "d": "1:22",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "這個世界有多小？",
+    "k": "six6",
+    "g": "數字怎麼騙人（統計與生活）",
+    "d": "1:26",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "為什麼不是剛好的長度？",
+    "k": "a4pap",
+    "g": "數字怎麼騙人（統計與生活）",
+    "d": "1:21",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "少了一塊，怎麼補回來？",
+    "k": "qrfix",
+    "g": "數字怎麼騙人（統計與生活）",
+    "d": "1:24",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "力氣差幾倍？",
+    "k": "quakm",
+    "g": "數字怎麼騙人（統計與生活）",
+    "d": "1:18",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
    },
    {
     "t": "四個圓盤，最少要搬幾次？",
@@ -2525,6 +3043,97 @@
     "u": "https://claude.ai/artifact/7JGCWVqXtb16dNbRuGdwnG"
    },
    {
+    "t": "線可以完全不交叉嗎？",
+    "k": "util3",
+    "g": "動動腦，找方法（邏輯與遊戲）",
+    "d": "1:23",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "為什麼一定有三個人互相認識，或互相不認識？",
+    "k": "ram6",
+    "g": "動動腦，找方法（邏輯與遊戲）",
+    "d": "1:31",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "按一個會變五個，關得完嗎？",
+    "k": "lites",
+    "g": "動動腦，找方法（邏輯與遊戲）",
+    "d": "1:22",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "只有 4 分鐘和 7 分鐘的，怎麼量？",
+    "k": "sand9",
+    "g": "動動腦，找方法（邏輯與遊戲）",
+    "d": "1:19",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "只有一支手電筒，最快要多久？",
+    "k": "brid4",
+    "g": "動動腦，找方法（邏輯與遊戲）",
+    "d": "1:26",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "第一個提議的人，能拿多少？",
+    "k": "pirat",
+    "g": "動動腦，找方法（邏輯與遊戲）",
+    "d": "1:28",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "十個人試喝一次，找得出來嗎？",
+    "k": "btl10",
+    "g": "動動腦，找方法（邏輯與遊戲）",
+    "d": "1:23",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "怎麼掰比較省力？",
+    "k": "choco",
+    "g": "動動腦，找方法（邏輯與遊戲）",
+    "d": "1:22",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "先走的人一定贏，但沒人知道怎麼贏？",
+    "k": "chomp",
+    "g": "動動腦，找方法（邏輯與遊戲）",
+    "d": "1:28",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "只能進房間一次，怎麼分辨？",
+    "k": "bulb3",
+    "g": "動動腦，找方法（邏輯與遊戲）",
+    "d": "1:19",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "六角棋為什麼一定有人贏？",
+    "k": "hexgm",
+    "g": "動動腦，找方法（邏輯與遊戲）",
+    "d": "1:23",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "為什麼有人會出到 150 元？",
+    "k": "dolau",
+    "g": "動動腦，找方法（邏輯與遊戲）",
+    "d": "1:23",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "L 形的磚，為什麼每次都剛好？",
+    "k": "trom",
+    "g": "動動腦，找方法（邏輯與遊戲）",
+    "d": "1:26",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
     "t": "0.999… 等於 1 嗎？",
     "k": "nines",
     "g": "越想越奇怪的事（無限與悖論）",
@@ -2692,6 +3301,97 @@
     "g": "越想越奇怪的事（無限與悖論）",
     "d": "1:28",
     "u": "https://claude.ai/artifact/7JGCWVqXtb16dNbRuGdwnG"
+   },
+   {
+    "t": "做無限多次，最後剩下幾顆？",
+    "k": "rosli",
+    "g": "越想越奇怪的事（無限與悖論）",
+    "d": "1:28",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "排得完嗎？",
+    "k": "ratio",
+    "g": "越想越奇怪的事（無限與悖論）",
+    "d": "1:25",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "正方形的點，竟然不比線段多？",
+    "k": "lineq",
+    "g": "越想越奇怪的事（無限與悖論）",
+    "d": "1:27",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "轉一圈，走的路為什麼一樣長？",
+    "k": "arist",
+    "g": "越想越奇怪的事（無限與悖論）",
+    "d": "1:24",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "走得越細，路程為什麼都沒變短？",
+    "k": "stairp",
+    "g": "越想越奇怪的事（無限與悖論）",
+    "d": "1:24",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "拿到哪一粒，就不是沙堆了？",
+    "k": "heapp",
+    "g": "越想越奇怪的事（無限與悖論）",
+    "d": "1:24",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "這個證明哪裡錯了？",
+    "k": "horsc",
+    "g": "越想越奇怪的事（無限與悖論）",
+    "d": "1:31",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "每一本可能的書都在裡面，有多大？",
+    "k": "babel",
+    "g": "越想越奇怪的事（無限與悖論）",
+    "d": "1:28",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "加法不是可以隨便換位置嗎？",
+    "k": "riemr",
+    "g": "越想越奇怪的事（無限與悖論）",
+    "d": "1:24",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "怎麼放大都不會變平？",
+    "k": "weier",
+    "g": "越想越奇怪的事（無限與悖論）",
+    "d": "1:23",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "一定有一個點，剛好在自己的位置上？",
+    "k": "fixpt",
+    "g": "越想越奇怪的事（無限與悖論）",
+    "d": "1:27",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "兩千年的題目，最後怎麼解決？",
+    "k": "sqcir",
+    "g": "越想越奇怪的事（無限與悖論）",
+    "d": "1:30",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
+   },
+   {
+    "t": "黎曼猜想在猜什麼？",
+    "k": "riemh",
+    "g": "越想越奇怪的事（無限與悖論）",
+    "d": "1:26",
+    "u": "https://claude.ai/artifact/Pi4q3DFKXKEBksC7KPgnZY"
    },
    {
     "t": "從 1 開始的奇數，加起來會是？",
