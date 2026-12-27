@@ -82,7 +82,7 @@ def rows(D):
                     continue
                 a,g=door(c,i);add(i['t'],i['u'],a,g,i.get('d',''),stu=i.get('stu') and a!='stu',off=i.get('off'),me=int('claude.ai' in i['u']))
     v=D['videos'];add('IsRight Huang 數學影片集',v['u'],'vid','從這裡開始','全部影片在一頁，點縮圖就播放',me=1)
-    for x in v['items']:add(x['t'],v['u']+'#'+x['k'],'vid',x['g'],x.get('d',''),me=1)
+    for x in v['items']:add(x['t'],x.get('u',v['u'])+'#'+x['k'],'vid',x['g'],x.get('d',''),me=1)
     for x in D['drafts']:
         adm=x['cat']=='資優行政與科展'
         add(x['t'],x['u'],'pre' if adm else 'box',x['cat'] if adm else '試作：'+x['cat'],x.get('d',''),me=int('claude.ai' in x['u']))
