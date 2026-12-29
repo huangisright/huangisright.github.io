@@ -20,14 +20,14 @@ def door(c,i):
     if c['id']=='tools':
         if '充電' in t:return 'life','其他'
         if t in('題目變形工坊','考卷轉 Word'):return 'pre','出題與考卷'
-        if t in('IsRight 工具箱（總目錄）','所有內容心智圖'):return 'pre','總目錄'
+        if t in('IsRight 工具箱（總目錄）','所有內容心智圖','工作樹'):return 'pre','總目錄'
         return 'pre','行政'
     if c['id'] in('life','invest','music'):return 'life',c['name']
     G={'math':'數學互動操作','contest':'競賽培訓（TRML）','kinmen':'金門等時線','escape':'密室逃脫','affect':'優心手札','origami':'方塊摺學'}
     return 'stu',G.get(c['id'],c['name'])
 
 DO=[['cls','上課','站在大屏前要開的','board'],['stu','給學生','複製連結就能丟出去','send'],['rec','看紀錄','誰交了、誰卡住了','eye'],['pre','備課與行政','出題、文件、工具','tools'],['vid','影片','數學影片集','tv'],['life','生活','運動、投資、吉他','bike'],['box','倉庫','試作版和原始碼','boxx']]
-PIN=['IsRight 的教室','一線數光（入口地圖）','優心手札（學生入口）','IsRight Huang 數學影片集']
+PIN=['IsRight 的教室','工作樹','一線數光（入口地圖）','優心手札（學生入口）','IsRight Huang 數學影片集']
 
 DOODLES_HOME = {
   'tv': '<path d="M7 9 C22 7 40 8 53 9 C54 18 53 27 53 34 C38 36 20 35 7 34 C6 26 6 17 7 9 Z"/><path d="M25 15 L25 28 L37 21.5 Z"/><path d="M20 42 L41 41.5"/><path d="M30 35 L30 41"/>',
