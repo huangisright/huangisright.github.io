@@ -9,6 +9,7 @@ import json
 REC=['探索島老師頁面','徽章總覽','讀本紀錄','老師統計頁','回答牆','教師監看台','課堂紀錄牆']
 def door(c,i):
     t=i['t']
+    if t.startswith('挑戰拾光'):return ('cls' if '電視' in t else 'rec' if '老師頁' in t else 'pre' if '投稿' in t else 'stu'),'挑戰拾光'
     if any(r in t for r in REC):return 'rec',c['name']
     if t=='IsRight 的教室':return 'cls','每天上課'
     if t in('上課檢核表','點名表產生器','出隊報到'):return 'cls','點名與檢核'
@@ -27,7 +28,7 @@ def door(c,i):
     return 'stu',G.get(c['id'],c['name'])
 
 DO=[['cls','上課','站在大屏前要開的','board'],['stu','給學生','複製連結就能丟出去','send'],['rec','看紀錄','誰交了、誰卡住了','eye'],['pre','備課與行政','出題、文件、工具','tools'],['vid','影片','數學影片集','tv'],['life','生活','運動、投資、吉他','bike'],['box','倉庫','試作版和原始碼','boxx']]
-PIN=['IsRight 的教室','工作樹','一線數光（入口地圖）','優心手札（學生入口）','IsRight Huang 數學影片集']
+PIN=['IsRight 的教室','挑戰拾光','挑戰拾光・電視頁','工作樹','一線數光（入口地圖）','優心手札（學生入口）','IsRight Huang 數學影片集']
 
 DOODLES_HOME = {
   'tv': '<path d="M7 9 C22 7 40 8 53 9 C54 18 53 27 53 34 C38 36 20 35 7 34 C6 26 6 17 7 9 Z"/><path d="M25 15 L25 28 L37 21.5 Z"/><path d="M20 42 L41 41.5"/><path d="M30 35 L30 41"/>',
@@ -50,7 +51,7 @@ h1{font-size:clamp(32px,8vw,42px)}ul.items li{flex-wrap:nowrap;align-items:flex-
 
 JS = r'''{const R=__R__,DO=__DO__,DZ=__DZ__,P0=__P__;
 const $=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let pins=P0;try{pins=JSON.parse(localStorage.getItem('isright-pins'))||P0}catch(x){}
+let pins=P0;try{pins=JSON.parse(localStorage.getItem('isright-pins'))||P0;if(!localStorage.getItem('isright-pins-ch')){['挑戰拾光','挑戰拾光・電視頁'].forEach(t=>{if(!pins.includes(t))pins=[...pins,t]});if(localStorage.getItem('isright-pins'))localStorage.setItem('isright-pins',JSON.stringify(pins));localStorage.setItem('isright-pins-ch','1')}}catch(x){}
 const li=r=>`<li><div><a href="${e(r.u)}" target="_blank" rel="noopener">${e(r.t)}</a>${r.stu?'<span class="tag">可給學生</span>':''}${r.off?'<span class="tag c">未開放</span>':''}${r.me?'<span class="tag c">只有我能開</span>':''}${r.d?`<span class="d">${e(r.d)}</span>`:''}</div><button class="cp" data-u="${e(r.u)}">複製</button><button class="star" data-t="${e(r.t)}" aria-label="釘到首頁" aria-pressed="${pins.includes(r.t)}">${pins.includes(r.t)?'★':'☆'}</button></li>`;
 const cnt=k=>R.filter(r=>r.door===k&&!r.h).reduce((s,r)=>s+(r.n||1),0);
 function home(){const p=pins.map(t=>R.find(r=>r.t===t)).filter(Boolean);
@@ -88,7 +89,7 @@ def rows(D):
         add(x['t'],x['u'],'pre' if adm else 'box',x['cat'] if adm else '試作：'+x['cat'],x.get('d',''),me=int('claude.ai' in x['u']))
     for r in D['repos']:
         if r.get('site'):add(r['t'],r['site'],'box','GitHub 專案',r['name'])
-    order=['從這裡開始','每天上課','點名與檢核','總目錄','主題影片','尋找下一副眼鏡']
+    order=['從這裡開始','挑戰拾光','每天上課','點名與檢核','總目錄','主題影片','尋找下一副眼鏡']
     R.sort(key=lambda r:order.index(r['g']) if r['g'] in order else 9)
     return R
 

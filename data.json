@@ -39,14 +39,19 @@
       },
       {
        "t": "挑戰拾光",
-       "d": "牆上一題，等你來解：拍下想法交出去，解到一半也可以交",
+       "d": "牆上一題，等你來解：答案和理由寫好，拍照交出去",
        "u": "https://huangisright.github.io/explore-island/challenge.html",
        "stu": 1
       },
       {
        "t": "挑戰拾光・電視頁",
-       "d": "走廊電視用，不用登入；直掛在網址後加 ?orient=portrait",
+       "d": "電視、大屏用，不用登入；短網址 huangisright.github.io/tv，直掛在網址後加 ?orient=portrait",
        "u": "https://huangisright.github.io/explore-island/challenge-tv.html"
+      },
+      {
+       "t": "挑戰拾光・老師頁",
+       "d": "掛題、看作答、判定、公布、學生改題、題庫；要用老師帳號登入",
+       "u": "https://huangisright.github.io/explore-island/teacher.html#challenge"
       },
       {
        "t": "挑戰拾光・老師投稿題目",
